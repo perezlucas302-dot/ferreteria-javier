@@ -52,8 +52,10 @@
     .unidad-texto { display: none; font-size: 13px; }
 
     /* ESTILOS ESPECÍFICOS PARA IMPRESIÓN (MILÍMETROS Y PUNTOS)
-       Mitad derecha de A4 apaisada (297 x 210 mm): la hoja se corta/dobla al medio en vertical;
-       la mitad izquierda queda en blanco para el segundo comprobante.
+       Mitad IZQUIERDA de A4 apaisada (297 x 210 mm): es la mitad que entra primero a la
+       impresora (arriba de la hoja vertical). Así la otra mitad queda libre y, cuando se vuelve
+       a meter esa media hoja, la impresora imprime en la parte que sí tiene papel.
+       Antes iba a la derecha (la parte de atrás de la hoja) y la media hoja sobrante no servía.
        El presupuesto corre a lo largo (a lo alto de la hoja), no a lo ancho. */
     @media print {
       @page {
@@ -74,14 +76,14 @@
         box-shadow: none;
         position: absolute;
         top: 0;
-        right: 0;
+        left: 0;
         width: 148.5mm;
         max-height: none;
         min-height: auto;
         height: 210mm;
         padding: 8mm 10mm;
         border-radius: 0;
-        border-left: 1px dashed #999;
+        border-right: 1px dashed #999;
         margin: 0;
         overflow: hidden;
       }
