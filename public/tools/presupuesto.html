@@ -52,25 +52,26 @@
     .unidad-texto { display: none; font-size: 13px; }
 
     /* ESTILOS ESPECÍFICOS PARA IMPRESIÓN (MILÍMETROS Y PUNTOS)
-       Mitad IZQUIERDA de A4 apaisada (297 x 210 mm): es la mitad que entra primero a la
-       impresora (arriba de la hoja vertical). Así la otra mitad queda libre y, cuando se vuelve
-       a meter esa media hoja, la impresora imprime en la parte que sí tiene papel.
-       Antes iba a la derecha (la parte de atrás de la hoja) y la media hoja sobrante no servía.
-       El presupuesto corre a lo largo (a lo alto de la hoja), no a lo ancho. */
+       Hoja A4 VERTICAL. El borde de arriba de una hoja vertical es siempre el que entra primero
+       a la impresora, así que el presupuesto va en la mitad de ARRIBA (210 x 148,5 mm), girado 90°
+       para que corra a lo largo. La mitad de abajo queda en blanco y se puede volver a usar.
+       (Con la hoja apaisada, la impresora lo mandaba al fondo de la hoja.) */
     @media print {
       @page {
-        size: A4 landscape;
+        size: A4 portrait;
         margin: 0;
       }
-      body {
+      html, body {
         background: white;
         padding: 0;
         margin: 0;
         display: block;
         position: relative;
-        min-height: 210mm;
-        height: 210mm;
-        width: 297mm;
+        width: 210mm;
+        height: 148.5mm;
+        min-height: 0;
+        overflow: hidden;
+        border-bottom: 0.2mm dashed #999; /* línea de corte */
       }
       .container {
         box-shadow: none;
@@ -83,9 +84,10 @@
         height: 210mm;
         padding: 8mm 10mm;
         border-radius: 0;
-        border-right: 1px dashed #999;
         margin: 0;
         overflow: hidden;
+        transform-origin: top left;
+        transform: translateY(148.5mm) rotate(-90deg);
       }
       
       /* Tipografía en pt (puntos) para asegurar un tamaño de lectura ideal en papel */
