@@ -50,6 +50,7 @@
     .autocomplete-item span { color: #888; font-size: 12px; }
     .msg-guardado { font-size: 11px; color: green; text-align: center; margin-bottom: 8px; display: none; }
     .unidad-texto { display: none; font-size: 13px; }
+    .aviso-margenes { display: none; }
 
     /* ESTILOS ESPECÍFICOS PARA IMPRESIÓN (MILÍMETROS Y PUNTOS)
        Hoja A4 VERTICAL. El borde de arriba de una hoja vertical es siempre el que entra primero
@@ -110,9 +111,39 @@
       .unidad-texto { display: inline; }
       td { border-bottom: none; } 
     }
+
+    /* Si Chrome tiene márgenes propios o la hoja apaisada, el ancho útil no es 210 mm: en vez de
+       imprimir chico o corrido, la vista previa muestra cómo arreglarlo. (Chrome mide este ancho
+       con los márgenes del diálogo, no con los de @page: por eso el umbral es amplio.) */
+    @media print and (max-width: 150mm), print and (min-width: 250mm) {
+      html, body { width: auto; height: auto; border: none; overflow: visible; }
+      .container { display: none; }
+      .aviso-margenes {
+        display: block;
+        font-family: Arial, sans-serif;
+        font-size: 11pt;
+        line-height: 1.35;
+        padding: 6mm;
+        border: 1mm solid #c00;
+      }
+      .aviso-margenes .aviso-titulo { display: block; font-size: 14pt; color: #c00; margin-bottom: 2mm; }
+      .aviso-margenes ol { margin: 2mm 0 2mm 6mm; }
+      .aviso-margenes p { margin: 1mm 0; }
+    }
   </style>
 </head>
 <body>
+  <div class="aviso-margenes">
+    <b class="aviso-titulo">Falta un ajuste en la impresión</b>
+    <p>Así el presupuesto sale chico o en otro lugar. En esta misma ventana de imprimir:</p>
+    <ol>
+      <li>Tocá <b>Más opciones de configuración</b>.</li>
+      <li>En <b>Márgenes</b> elegí <b>Predeterminado</b> (o Ninguno).</li>
+      <li>En <b>Tamaño del papel</b> elegí <b>A4</b>, y en <b>Escala</b>, <b>Predeterminado</b>.</li>
+      <li>Si aparece <b>Diseño</b>, elegí <b>Vertical</b>.</li>
+    </ol>
+    <p>Chrome se lo acuerda para la próxima.</p>
+  </div>
   <div class="container">
     <div class="header">
       <h1>FERRETERÍA JAVIER</h1>
