@@ -1,6 +1,8 @@
 # Ferretería Javier
 
-Sitio web de la ferretería: landing pública con pedido de presupuesto por WhatsApp, más una herramienta interna para armar presupuestos en mostrador.
+Sitio web público de la ferretería: landing con pedido por WhatsApp.
+
+Los presupuestos y boletas de mostrador viven en el software `ferreteria-precios`, no en esta web.
 
 ## Estructura del proyecto
 
@@ -8,10 +10,8 @@ Sitio web de la ferretería: landing pública con pedido de presupuesto por What
 ferreteria-javier/
 ├── index.html              # Entrada de la app React (sitio público)
 ├── public/
-│   ├── images/             # Assets estáticos (logo, fotos del hero, etc.)
-│   │   └── logo.png
-│   └── tools/              # Herramientas internas (HTML standalone, no React)
-│       └── presupuesto.html
+│   └── images/             # Assets estáticos (logo, fotos del hero, etc.)
+│       └── logo.png
 ├── src/
 │   ├── App.jsx             # Landing completa (nav, hero, presupuesto, footer)
 │   ├── main.jsx            # Punto de entrada React
@@ -38,7 +38,6 @@ Con `npm run dev` (por defecto `http://localhost:5173`):
 | URL | Qué es |
 |-----|--------|
 | `/` | Sitio público (React) |
-| `/tools/presupuesto.html` | Herramienta interna de presupuestos (Firebase + impresión) |
 
 ## Imágenes del hero
 
